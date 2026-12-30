@@ -569,12 +569,12 @@ export function DailyReportForm({ onBack, existingReport }: DailyReportFormProps
       return
     }
 
-    if (!fullDaySuspended && (!effectiveIndirectStaff || toNumber(effectiveIndirectStaff) === 0)) {
+    // Puede no haber ningún indirecto (vacaciones, francos): el 0 es válido. Lo
+    // que se pide sin listado es cargarlo a propósito, no dejar el campo vacío.
+    if (!fullDaySuspended && !effectiveIndirectStaff.trim()) {
       showError(
         "Campo requerido",
-        workforceActive
-          ? "Marcá al menos un trabajador indirecto presente en el listado"
-          : "Debes ingresar la cantidad de personal indirecto",
+        "Debes ingresar la cantidad de personal indirecto (0 si no hubo)",
       )
       return
     }
